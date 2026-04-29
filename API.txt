@@ -1,0 +1,64 @@
+openapi: 3.0.0
+info:
+  version: '1.0.0'
+  title: 'JSONPlaceholder API'
+  description: 'Todo 데이터를 가져오는 API 연습'
+servers:
+  - url: https://jsonplaceholder.typicode.com
+    description: Json Placeholder API
+  - url: https://api.example.com
+    description: 테스트용 보조 서버
+  - url: https://www.google.com
+    description: Google API
+paths:
+  /todos/{id}:
+    get:
+      summary: Returns a todo by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the todo item to return
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  userId:
+                    type: integer
+                  id:
+                    type: integer
+                  title:
+                    type: string
+                  completed:
+                    type: boolean
+  /complete/search:
+    get:
+      summary: 자동완성 검색 결과 반환
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: client
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A Text File
+          content:
+            text/plain:
+              schema:
+                type: string
+
+이 상태에서는 오류가 뜸
+
+이유는 저기 info 바로 밑에 paths: {}로 해놓고
+그 이후 servers 밑에 paths를 또 다시 선언했기 때문
+그래서 저기에서 info 밑의 paths를 빼면 해결이 됨.
